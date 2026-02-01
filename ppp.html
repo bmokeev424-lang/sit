@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная работа №6 - Семантическая верстка</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: #f5f5f5;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-contact {
+            text-align: left;
+        }
+
+        .header-contact h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-contact p {
+            font-size: 18px;
+            margin: 5px 0;
+            opacity: 0.9;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            text-decoration: none;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .social-links a:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 30px;
+        }
+
+        aside {
+            width: 280px;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            align-self: flex-start;
+            position: sticky;
+            top: 20px;
+        }
+
+        nav ul {
+            list-style-type: none;
+        }
+
+        nav ul li {
+            margin-bottom: 15px;
+            border-left: 4px solid transparent;
+            padding-left: 15px;
+            transition: all 0.3s;
+        }
+
+        nav ul li:hover {
+            border-left-color: #667eea;
+            background-color: #f8f9ff;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            font-size: 19px;
+            font-weight: 600;
+            display: block;
+            padding: 10px 0;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #667eea;
+        }
+
+        main {
+            flex: 1;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        article {
+            margin-bottom: 30px;
+        }
+
+        article h2 {
+            color: #2d3748;
+            font-size: 32px;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .article-content {
+            display: flex;
+            gap: 25px;
+            align-items: flex-start;
+        }
+
+        .article-image {
+            flex-shrink: 0;
+        }
+
+        .article-image img {
+            width: 350px;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s;
+        }
+
+        .article-image img:hover {
+            transform: scale(1.03);
+        }
+
+        .article-text {
+            flex: 1;
+        }
+
+        .article-text p {
+            font-size: 19px;
+            color: #4a5568;
+            margin-bottom: 15px;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            margin-top: 30px;
+            border-top: 4px solid #667eea;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-item {
+            font-size: 20px;
+            font-weight: 600;
+            padding: 0 15px;
+        }
+
+        .copyright-symbol {
+            font-size: 24px;
+            margin-right: 5px;
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                flex-direction: column;
+            }
+
+            aside {
+                width: 100%;
+                position: static;
+            }
+
+            .article-content {
+                flex-direction: column;
+            }
+
+            .article-image img {
+                width: 100%;
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="header-contact">
+                <h1>Мокеев Богдан</h1>
+                <p>📞 +7 (999) 123-45-67</p>
+                <p>✉️ bogdan.mokeev@example.com</p>
+            </div>
+            <div class="social-links">
+                <a href="#" title="ВКонтакте">ВК</a>
+                <a href="#" title="Telegram">TG</a>
+                <a href="#" title="WhatsApp">WA</a>
+                <a href="#" title="Instagram">IN</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <aside>
+            <nav>
+                <ul>
+                    <li><a href="#">Главная страница</a></li>
+                    <li><a href="#">Обо мне</a></li>
+                    <li><a href="#">Проекты</a></li>
+                    <li><a href="#">Контакты</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main>
+            <article>
+                <h2></h2>
+                <div class="article-content">
+                    <div class="article-image">
+                        <img src="https://avatars.mds.yandex.net/i?id=c394b13f2b4d5216a4671d53947d7991fab891a429c6aee2-5680887-images-thumbs&n=13" alt="Блин">
+                    </div>
+                    <div class="article-text">
+                        <p>
+                            Это пример <strong>семантической верстки</strong> веб-страницы с использованием современных HTML5 тегов. В отличие от блочной верстки, где для всех элементов использовался тег &lt;div&gt;, здесь каждый элемент имеет свое смысловое назначение.
+                        </p>
+                        <p>
+                            Тег <code>&lt;header&gt;</code> определяет шапку сайта, <code>&lt;nav&gt;</code> — навигационное меню, <code>&lt;aside&gt;</code> — боковую панель, <code>&lt;main&gt;</code> — основной контент, <code>&lt;article&gt;</code> — отдельную статью или запись, а <code>&lt;footer&gt;</code> — подвал страницы.
+                        </p>
+                        <p>
+                            Семантическая верстка улучшает доступность сайта для пользователей с ограниченными возможностями, помогает поисковым системам лучше понимать структуру контента и делает код более читаемым и поддерживаемым.
+                        </p>
+                    </div>
+                </div>
+            </article>
+        </main>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-item">
+                <span class="copyright-symbol">©</span> 2026
+            </div>
+            <div class="article-image">
+                <img src="https://avatars.mds.yandex.net/i?id=c163e35c7afd1292a012c2aea88133b037d4bbc7-16408336-images-thumbs&n=13" alt="">
+            </div>
+            <div class="footer-item">
+                Издательское дело
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
